@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌤️ Weather Forecast</h1>
+            <p>Peshawar, Pakistan - 5 Day Forecast</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Enter city name...">
+            <button class="search-button">🔍 Search</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Weather</th>
+                        <th>Temperature</th>
+                        <th>Feels Like</th>
+                        <th>Humidity</th>
+                        <th>Wind Speed</th>
+                        <th>Pressure</th>
+                    </tr>
+                </thead>
+                <tbody>
+     <div class="no-item">
+            <h1>No item found here</h1>
+        </div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+   <script>
+        const searchInput = document.querySelector('.search-input');
+        const inputButton = document.querySelector('.search-button');
+        const tableBody = document.querySelector('tbody');
+        const noItemDiv = document.querySelector('.no-item');
+
+        async function weather() {
+            try {
+                const res = await fetch(`https://api.openweathermap.org/data/2.5/forecast?mode=json&q=${searchInput.value}&appid=0a4c7a70890c27178e2180d21c766478`);
+                
+                if (!res.ok) {
+                    throw new Error('City not found');
+                }
+
+                const data = await res.json();
+                noItemDiv.style.display = 'none';
+                
+             
+                tableBody.innerHTML = '';
+
+                data.list.forEach(item => {
+                    const date = new Date(item.dt * 1000);
+                    const dateString = date.toLocaleDateString('en-US', { 
+                        month: 'short', 
+                        day: 'numeric' 
+                    });
+                    const timeString = date.toLocaleTimeString('en-US', { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                    });
+
+                   
+                    const temp = (item.main.temp - 273.15).toFixed(1);
+                    const feelsLike = (item.main.feels_like - 273.15).toFixed(1);
+
+                    
+                    const weatherMain = item.weather[0].main;
+                    let weatherIcon = '☀️';
+                    let iconClass = 'clear';
+                    
+                    if (weatherMain === 'Rain') {
+                        weatherIcon = '🌧️';
+                        iconClass = 'rain';
+                    } else if (weatherMain === 'Clouds') {
+                        weatherIcon = '☁️';
+                        iconClass = 'clouds';
+                    } else if (weatherMain === 'Clear') {
+                        weatherIcon = '☀️';
+                        iconClass = 'clear';
+                    } else if (weatherMain === 'Snow') {
+                        weatherIcon = '❄️';
+                        iconClass = 'clouds';
+                    } else if (weatherMain === 'Thunderstorm') {
+                        weatherIcon = '⛈️';
+                        iconClass = 'rain';
+                    }
+
+                    const row = `
+                        <tr>
+                            <td class="date-cell">${dateString}, ${timeString}</td>
+                            <td class="weather-icon"><span class="icon ${iconClass}">${weatherIcon}</span> ${item.weather[0].description}</td>
+                            <td class="temp">${temp}°C</td>
+                            <td>${feelsLike}°C</td>
+                            <td class="humidity">${item.main.humidity}%</td>
+                            <td class="wind">${item.wind.speed} m/s</td>
+                            <td class="pressure">${item.main.pressure} hPa</td>
+                        </tr>
+                    `;
+                    
+                    tableBody.innerHTML += row;
+                });
+
+            } catch (error) {
+                
+                noItemDiv.style.display = 'block';
+                tableBody.innerHTML = '';
+                console.error('Error fetching weather data:', error);
+            }
+        }
+
+      
+        inputButton.addEventListener('click', weather);
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                weather();
+            }
+        });
+    </script>
+</body>
+</html>

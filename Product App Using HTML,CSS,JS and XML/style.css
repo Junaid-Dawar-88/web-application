@@ -1,0 +1,45 @@
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    h1 {
+      color: #007bff;
+    }
+    input, button {
+      padding: 8px 10px;
+      margin: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #007bff;
+      color: white;
+    }
+    .btn {
+      border: none;
+      color: white;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    
+    .delete-btn { background: #dc3545; 
+    }
+
+    #searchCode{
+      width: 250px;
+    }
+    #file{
+      height: 80px;
+    }
