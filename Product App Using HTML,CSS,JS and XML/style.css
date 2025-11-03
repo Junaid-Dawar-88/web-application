@@ -43,3 +43,7 @@
     #file{
       height: 80px;
     }
+
+    .no-Item{
+      display: none;
+    }

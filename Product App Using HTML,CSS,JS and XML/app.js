@@ -72,4 +72,18 @@ function searchItem() {
   renderTable(filtered);
 }
 
-searchBtn.addEventListener("click", searchItem);
+ const empty = document.querySelector('.no-Item')
+
+ searchBtn.addEventListener("click", () => {
+  const query = searchCode.value.trim().toLowerCase();
+
+  
+  const filtered = productData.filter(p => p.code.toLowerCase().includes(query));
+
+  if (filtered.length === 0) {
+    empty.style.display = 'block'; 
+  } else {
+    renderTable(filtered);
+    empty.style.display = 'none';
+  }
+});
